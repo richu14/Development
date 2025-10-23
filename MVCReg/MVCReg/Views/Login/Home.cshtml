@@ -1,0 +1,20 @@
+﻿
+@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Home Page</h2>
+<div>
+    @Html.ActionLink("View Profile","pageload","Profile")
+    </div>
+<div>
+    @Html.ActionLink("Another Login","login","Login")
+</div>
+<div>
+    @Html.ActionLink("Registration", "pageload", "insert")
+</div>
+<div>
+    @Html.ActionLink("View All Employees", "ppageload", "Profile")
+</div>
+

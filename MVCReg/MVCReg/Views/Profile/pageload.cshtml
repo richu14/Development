@@ -1,0 +1,59 @@
+﻿@model MVCReg.Models.Profile
+@{
+    ViewBag.Title = "pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>User Profile</h1>
+<div>
+    @using (Html.BeginForm("pchange", "Profile", FormMethod.Get))
+    {
+
+        <div><label>Name</label></div>
+        <div>
+            @Html.TextBoxFor(m => m.name)
+        </div>
+        <div><label>Age</label></div>
+        <div>
+            @Html.TextBoxFor(m => m.age)
+        </div>
+        <div><label>Address</label></div>
+        <div>
+            @Html.TextBoxFor(m => m.address)
+        </div>
+        <div><label>Email</label></div>
+        <div>
+            @Html.TextBoxFor(m => m.email)
+        </div>
+
+        <div><label>Photo</label></div>
+        <div>
+            <img src="@Url.Content(Model.photo)" alt="haiii" height="300" width="250" />
+            <p>Photo can't Update</p>
+        </div>
+        <div>
+            <input type="submit" value="Update" />
+            @Html.DisplayFor(m => m.msg)
+        </div>
+        <div>
+            @Html.ActionLink("Back to Home Page", "Home", "Login")
+        </div>
+    }
+    </div>
+        <tr>
+            <td>@Model.id</td>
+        </tr>
+   <div>
+       @using (Html.BeginForm("Delete", "Tabs", new {id=Model.id},FormMethod.Post))
+
+<input type="submit" value="Delete" class="btn btn-danger" />
+@Html.ActionLink("Cancel","Profile","Home",null,new{@class="btn btn-secondary"})
+
+    </div>
+<script>
+    function Delete() {
+        return confirm("Are you sure you want to Delete?");
+    }
+</script>
+            }
+    }

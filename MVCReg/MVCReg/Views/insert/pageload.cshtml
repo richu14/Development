@@ -1,0 +1,119 @@
+﻿@model MVCReg.Models.insert
+@{
+    ViewBag.Title = "pageload";
+}
+
+
+<h1>User Registration</h1>
+<div>
+    @Html.ActionLink("Already have Account", "login", "Login")
+</div>
+
+<div>
+    @using (Html.BeginForm("Insert_click", "insert", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div>
+            <label>Name</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Name)
+            @Html.ValidationMessageFor(m => m.Name)
+        </div>
+        <div>
+            <label>Age</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Age)
+            @Html.ValidationMessageFor(m => m.Age)
+        </div>
+        <div>
+            <label>Address</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.Address)
+            @Html.ValidationMessageFor(m => m.Address)
+        </div>
+        <div>
+            <label>Email</label>
+        </div>
+
+        <div>
+            @Html.TextBoxFor(m => m.Email)
+            @Html.ValidationMessageFor(m => m.Email)
+
+        </div>
+        <div>
+            <label>Photo</label>
+        </div>
+        <div>
+            @Html.TextBox("file", "", new { Type = "file" })
+
+        </div>
+        <div>
+            <label>Gender</label>
+
+            <div>
+                Male
+                @Html.RadioButtonFor(m => m.Gender, "Male")
+                Female
+                @Html.RadioButtonFor(m => m.Gender, "Female")
+                Transgender
+                @Html.RadioButtonFor(m => m.Gender, "Transgender")
+
+            </div>
+
+
+
+        </div>
+
+        <div>
+            <label>Position</label>
+        </div>
+        <div>
+            @Html.DropDownList("selstates", (SelectList)ViewBag.selstates, "--Select--", new { @class = "form-control" })
+
+        </div>
+        <div>
+            <label>Qualification</label>
+        </div>
+        <div>
+            @foreach (var item in Model.qual)
+            {
+                <label>
+                    <input type="checkbox" value="@item.value" checked="@item.IsChecked" name="selectedqual" id="@item.value" />  @Html.Raw(@item.text)
+                </label>
+
+            }
+        </div>
+        <div>
+            <label>Username</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.Username)
+            @Html.ValidationMessageFor(m => m.Username)
+        </div>
+        <div>
+            <label>Password</label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.Password)
+
+        </div>
+        <div>
+            <label>Confirm Password</label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.CPassword)
+            @Html.ValidationMessageFor(m => m.CPassword)
+        </div>
+        <div>
+            <input type="submit" value="Insert" />
+            @Html.DisplayFor(m => m.msg)
+        </div>
+        <div>
+            @Html.ActionLink("Already have Account", "login", "Login")
+        </div>
+    }
+
+</div>
+
